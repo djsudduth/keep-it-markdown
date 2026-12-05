@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.1 Release (01/xx/2027)
+- Fixed security context to download audio media properly due to Google change\
+- Created an Apple Shortcut to import exported markdown files that have media (Apple bug in 27.x)
+
 ## 0.8.0 Release (11/09/2026)
 - Support running standalone as `kim` command directly without typing `python kim.py`
 - Added `pyproject.toml` packaging and console script entry point

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-__version__ = "0.8.0"
+__version__ = "0.8.1"
 
 import os
 import gkeepapi
@@ -461,10 +461,12 @@ class FileService:
         except Exception as e:
             raise Exception("Error in write_file: " + " -- " + TECH_ERR + repr(e))
 
-    def download_file(self, file_url, file_name, file_path):
+    def download_file(self, keep, file_url, file_name, file_path):
         try:
             data_file = file_path + file_name 
-            r = requests.get(file_url)
+            kapi = keep.get_ref()
+            r = kapi._media_api._send(url=file_url, method="GET")
+            #r = requests.get(file_url)
             if r.status_code == 200:
                 with open(data_file, 'wb') as f:
                     f.write(r.content)
@@ -690,7 +692,7 @@ def keep_get_blobs(keep, note, opts):
             url = keep.getmedia(blob)
             blob_file = None
             if url:
-                blob_file = fs.download_file(url, note.blob_names[idx] + ".dat", mediapath) 
+                blob_file = fs.download_file(keep, url, note.blob_names[idx] + ".dat", mediapath) 
                 if blob_file:
                     data_file = fs.set_file_extensions(blob_file, note.blob_names[idx], mediapath)
                     note.media.append(data_file)
