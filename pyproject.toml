@@ -4,10 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "keep-it-markdown"
-version = "0.8.0"
+version = "0.8.1"
 description = "Converts Google Keep notes to markdown files"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
     "gkeepapi",
     "keyring",
@@ -30,7 +30,7 @@ py-modules = ["kim", "get_token"]
 
 [tool.ruff]
 line-length = 120
-target-version = "py310"
+target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F", "W"]
